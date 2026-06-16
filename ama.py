@@ -1,18 +1,24 @@
 import streamlit as st
 
-# 1. Mengatur konfigurasi halaman agar responsif
+# 1. Konfigurasi halaman agar responsif
 st.set_page_config(
     page_title="Pengumuman SIMAMA POLTEKKES",
     page_icon="🎓",
     layout="centered"
 )
 
-# 2. Menyisipkan CSS Kustom untuk menyamakan desain dari file Screenshot_2026-06-16-15-47-00-742_com.google.android.googlequicksearchbox-edit.jpg
-st.markdown("""
-    <style>
+# 2. CSS Kustom untuk membuat tampilan mirip screenshot awal
+custom_css = """
+<style>
     /* Mengubah background utama aplikasi */
     .stApp {
-        background: linear-gradient(180deg, #1fa38a 0%, #a3d9cf 100%);
+        background: linear-gradient(180deg, #1fa38a 0%, #a3d9cf 100%) !important;
+    }
+    
+    /* Menghilangkan padding bawaan streamlit agar lebih rapi */
+    .block-container {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
     }
     
     /* Header Navbar atas */
@@ -46,7 +52,7 @@ st.markdown("""
     .announcement-card {
         background-color: white;
         border-radius: 12px;
-        padding: 30px 25px;
+        padding: 35px 25px;
         box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
         color: #333333;
         font-family: 'Arial', sans-serif;
@@ -56,10 +62,10 @@ st.markdown("""
     /* Judul Kelulusan yang Tebal dan Besar */
     .success-title {
         color: #111111;
-        font-size: 1.6rem;
+        font-size: 1.5rem;
         font-weight: 800;
         text-align: center;
-        line-height: 1.3;
+        line-height: 1.4;
         margin-bottom: 35px;
         text-transform: uppercase;
     }
@@ -72,17 +78,17 @@ st.markdown("""
         border-collapse: collapse;
     }
     .info-table td {
-        padding: 6px 0;
+        padding: 8px 0;
         vertical-align: top;
     }
     .label-col {
         width: 30%;
-        color: #444444;
+        color: #555555;
     }
     .colon-col {
         width: 5%;
         text-align: center;
-        color: #444444;
+        color: #555555;
     }
     .value-col {
         width: 65%;
@@ -95,6 +101,7 @@ st.markdown("""
         font-size: 0.95rem;
         color: #444444;
         line-height: 1.4;
+        margin-top: 20px;
     }
     .download-link {
         color: #1fa38a;
@@ -105,50 +112,51 @@ st.markdown("""
     .download-link:hover {
         color: #167a67;
     }
-    </style>
-""", unsafe_allow_html=True)
+</style>
+"""
 
-# 3. Struktur HTML Halaman Pengumuman
-st.markdown("""
-    <div class="nav-header">
-        <div class="nav-title">SIMAMA POLTEKKES KEMENKES 2021</div>
-        <div class="nav-links">Pusat Informasi &nbsp;&bull;&nbsp; Bantuan &nbsp;&bull;&nbsp; Keluar</div>
-        <div class="section-title">Pengumuman</div>
-    </div>
-""", unsafe_allow_html=True)
+# 3. HTML Struktur Halaman
+html_content = """
+<div class="nav-header">
+    <div class="nav-title">SIMAMA POLTEKKES KEMENKES 2021</div>
+    <div class="nav-links">Pusat Informasi &nbsp;&bull;&nbsp; Bantuan &nbsp;&bull;&nbsp; Keluar</div>
+    <div class="section-title">Pengumuman</div>
+</div>
 
-# Bagian Card Putih isi data Siti Rahma Aulia
-st.markdown("""
-    <div class="announcement-card">
-        <div class="success-title">
-            SELAMAT ANDA LULUS UTAMA UJIAN TULIS CBT SIMAMA POLTEKKES
-        </div>
-        
-        <table class="info-table">
-            <tr>
-                <td class="label-col">No. Peserta</td>
-                <td class="colon-col">:</td>
-                <td class="value-col">2140500XXXXX</td>
-            </tr>
-            <tr>
-                <td class="label-col">Nama Lengkap</td>
-                <td class="colon-col">:</td>
-                <td class="value-col">Siti Rahma Aulia</td>
-            </tr>
-            <tr>
-                <td class="label-col">Program Studi</td>
-                <td class="colon-col">:</td>
-                <td class="value-col">PROGRAM STUDI DIPLOMA III ANALISIS FARMASI DAN MAKANAN</td>
-            </tr>
-            <tr>
-                <td class="label-col">Poltekkes</td>
-                <td class="colon-col">:</td>
-                <td class="value-col">Poltekkes Kemenkes Aceh</td>
-            </tr>
-        </table>
-        
-        <div class="footer-text">
-            Untuk proses selanjutnya silahkan unduh berkas <a class="download-link" href="#">DISINI</a>.
-        </div>
+<div class="announcement-card">
+    <div class="success-title">
+        SELAMAT ANDA LULUS UTAMA UJIAN TULIS CBT SIMAMA POLTEKKES
     </div>
-""", unsafe_allow_html=True)
+    
+    <table class="info-table">
+        <tr>
+            <td class="label-col">No. Peserta</td>
+            <td class="colon-col">:</td>
+            <td class="value-col">2140500XXXXX</td>
+        </tr>
+        <tr>
+            <td class="label-col">Nama Lengkap</td>
+            <td class="colon-col">:</td>
+            <td class="value-col">Siti Rahma Aulia</td>
+        </tr>
+        <tr>
+            <td class="label-col">Program Studi</td>
+            <td class="colon-col">:</td>
+            <td class="value-col">PROGRAM STUDI DIPLOMA III ANALISIS FARMASI DAN MAKANAN</td>
+        </tr>
+        <tr>
+            <td class="label-col">Poltekkes</td>
+            <td class="colon-col">:</td>
+            <td class="value-col">Poltekkes Kemenkes Aceh</td>
+        </tr>
+    </table>
+    
+    <div class="footer-text">
+        Untuk proses selanjutnya silahkan unduh berkas <a class="download-link" href="#">DISINI</a>.
+    </div>
+</div>
+"""
+
+# 4. Merender CSS dan HTML ke Streamlit agar dibaca sebagai halaman web (Bukan teks mentah)
+st.markdown(custom_css, unsafe_allow_html=True)
+st.markdown(html_content, unsafe_allow_html=True)
